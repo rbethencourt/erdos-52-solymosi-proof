@@ -1,0 +1,6 @@
+/.lake/
+/docbuild/.lake/
+*.olean
+*.ilean
+*.c
+*.o

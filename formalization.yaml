@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #52 Real Sum-Product Lower Bound (Solymosi 2009)"
+  description: >-
+    A complete, elementary Lean 4 formalization of József Solymosi's (2009)
+    multiplicative-energy proof of the 4/3 sum-product lower bound over R,
+    establishing 4 / 3 <= Erdos52.sumProductExponentReal (and the trivial upper
+    bound Erdos52.sumProductExponentReal <= 2) for optimization constant "84b"
+    in FormalConjectures/ErdosProblems/52.lean. Uses only exact-Nat
+    Cauchy-Schwarz, dyadic pigeonholing, and elementary 2D open slope-sector
+    disjointness without Szemerédi-Trotter.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "05D99", "11P70"]
+
+sources:
+  - title: "Bounding multiplicative energy by the sumset"
+    authors:
+      - "József Solymosi"
+    id: "https://doi.org/10.1016/j.aim.2009.04.006"
+    type: "article"
+    location: "Advances in Mathematics 222 (2009), no. 2, 402–408"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the elementary multiplicative-energy / slope-sector proof of
+      |B|^4 <= 8 (log_2 |B| + 1) |B*B| |B+B|^2 for positive finite B <= R,
+      its extension to arbitrary finite nonempty A <= R, and the resulting
+      4 / 3 <= Erdos52.sumProductExponentReal bound.
+  - title: "Formal Conjectures: ErdosProblems/52.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/52.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/52.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 9c07ad104a66d835e6318480010d5c17f940adec;
+      formalized optimization constant Erdos52.sumProductExponentReal ("84b")
+      matching Challenge.lean word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/52.lean"
+    relationship: "builds-on"
+    note: >-
+      Establishes the first formal lower bound 4 / 3 <= sumProductExponentReal
+      (and trivial upper bound <= 2) on optimization constant "84b" in
+      google-deepmind/formal-conjectures at commit
+      9c07ad104a66d835e6318480010d5c17f940adec.
+
+status:
+  scope: >-
+    Proves all five theorems listed in comparator.json (solymosi_sum_product_pos,
+    solymosi_sum_product_explicit, solymosi_sum_product_exponent,
+    solymosi_lower_bound, and sumProductExponentReal_le_two) with zero sorry,
+    zero native_decide, and standard Lean axioms [propext, Classical.choice,
+    Quot.sound] only. The integer conjecture Erdos52.erdos_52 remains open and
+    is not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Open Recursion Lean (Gen 13) + Lean 4"
+      tool_setup: >-
+        Human-directed Open Recursive Self-Improvement (Open RSI) and Lean 4
+        formalization pipeline running locally on Apple Silicon (M5 Max):
+        Lean 4.35.0-rc2 formalization, static Palomar layout/metadata checks,
+        local lake build and #print axioms audit, and comparator.json configured
+        for Palomar CI Comparator verification (Lean 4 kernel, con-ron, and
+        NanoDa).
+      cost:
+        wall_time: "~7 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Interactive human-AI research workflow directed by Ryan Bethencourt;
+        kept the Cauchy-Schwarz, dyadic pigeonholing, and open slope-sector
+        disjointness proof in exact Nat arithmetic before casting to Real.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.35.0-rc2 and verified locally via lake build and
+    #print axioms (standard axioms only), with comparator.json configured for
+    Palomar CI Comparator verification (Lean 4 kernel, con-ron, and NanoDa).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and Erdos52/Defs.lean were audited
+    word-for-word against google-deepmind/formal-conjectures at pinned commit
+    9c07ad104a66d835e6318480010d5c17f940adec (ErdosProblems/52.lean). Zero
+    sorry, zero native_decide, and #print axioms confirms only [propext,
+    Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos52"
+  statements:
+    - source: "Solymosi (2009), Theorem 1 (positive sets)"
+      lean: "Erdos52.solymosi_sum_product_pos"
+      module: "Solution"
+      status: "proved"
+    - source: "Solymosi (2009), explicit bound for arbitrary finite nonempty A subset R"
+      lean: "Erdos52.solymosi_sum_product_explicit"
+      module: "Solution"
+      status: "proved"
+    - source: "Solymosi (2009), asymptotic 4/3 - eps sum-product lower bound"
+      lean: "Erdos52.solymosi_sum_product_exponent"
+      module: "Solution"
+      status: "proved"
+    - source: "Solymosi (2009), 4/3 lower bound on Erdos52.sumProductExponentReal (84b)"
+      lean: "Erdos52.solymosi_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Trivial quadratic upper bound on Erdos52.sumProductExponentReal (84b)"
+      lean: "Erdos52.sumProductExponentReal_le_two"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  József Solymosi, Paul Erdős, and the Open Recursion / Open RSI open-source
+  ecosystem.

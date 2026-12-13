@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos52.solymosi_sum_product_pos",
+    "Erdos52.solymosi_sum_product_explicit",
+    "Erdos52.solymosi_sum_product_exponent",
+    "Erdos52.solymosi_lower_bound",
+    "Erdos52.sumProductExponentReal_le_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
